@@ -1,0 +1,9 @@
+Use plan mode first.
+Read the entire repo structure.
+Inspect all contracts.
+Inspect all microtask rules.
+Inspect all validation requirements.
+Create a phased implementation plan before executing major changes.
+Then begin Phase 0 microtasks only.
+
+Next read START_HERE_README.md
