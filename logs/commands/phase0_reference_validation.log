@@ -1,0 +1,7 @@
+Command: python validation/scripts/validate_references.py
+Exit code: 0
+Output: PASS
+
+Report: validation/reports/reference_validation.md
+Date: 2026-05-10T15:43:00
+Status: PASS
