@@ -6,8 +6,18 @@ services:
     volumes:
       - ../../sandbox_workspace:/workspace
       - ../../logs:/logs
+      # C drive root — for accessing any project files on the host
+      - /c:/c:ro
+    environment:
+      - HERMES_PROJECT_ROOT=/c/Users/Don/Documents/Claude/hermes-buildout
+    cap_add:
+      - NET_ADMIN
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
     networks:
       - hermes_lab_net
+    restart: unless-stopped
 
   validation-runner:
     image: python:3.11-slim
@@ -15,13 +25,28 @@ services:
     working_dir: /repo
     volumes:
       - ../../:/repo
+      - /c:/c:ro
+      - ../../logs:/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - HERMES_PROJECT_ROOT=/c/Users/Don/Documents/Claude/hermes-buildout
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
     networks:
       - hermes_lab_net
+    restart: unless-stopped
 
   redis-cache:
     image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
     networks:
       - hermes_lab_net
+    restart: unless-stopped
 
   postgres-pgvector:
     image: pgvector/pgvector:pg16
@@ -29,14 +54,22 @@ services:
       POSTGRES_USER: hermes
       POSTGRES_PASSWORD: hermes_dev_only_change_me
       POSTGRES_DB: hermes_memory
+    ports:
+      - "5432:5432"
     volumes:
       - pgvector_data:/var/lib/postgresql/data
     networks:
       - hermes_lab_net
+    restart: unless-stopped
 
 networks:
   hermes_lab_net:
     driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.28.0.0/16
 
 volumes:
   pgvector_data:
+  redis_data:

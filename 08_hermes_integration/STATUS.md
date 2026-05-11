@@ -1,9 +1,9 @@
 # STATUS — 08_hermes_integration
 
-Status: NOT_STARTED
+Status: BLOCKED
 
-Current microtask: None
+Current microtask: 8.01 — Hermes detection completed (not on PATH)
 
-Last validation: None
+Last validation: 2026-05-10 — detect_hermes.py returns BLOCKED_HERMES_NOT_INSTALLED
 
-Blockers: None
+Blockers: Hermes agent not installed on this system

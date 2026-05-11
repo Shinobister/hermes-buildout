@@ -1,0 +1,7 @@
+{
+  "mode": "mock_draft_only",
+  "to": "example@example.com",
+  "subject": "Hermes Buildout Test Draft",
+  "body": "This is a mock draft. No email was sent.",
+  "created_at": "2026-05-10T15:48:22.533230"
+}

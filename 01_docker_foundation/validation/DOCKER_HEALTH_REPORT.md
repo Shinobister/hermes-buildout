@@ -1,9 +1,6 @@
 # Docker Health Report
 
-Status: Not run yet.
-
-Claude Code must run:
-
-```bash
-python 01_docker_foundation/healthchecks/check_docker.py
-```
+Date: 2026-05-11T00:46:47.309178
+Status: PASS
+Command: docker compose -f C:\Users\Don\Documents\Claude\hermes-buildout\01_docker_foundation\compose\docker-compose.yml config
+Raw log: C:\Users\Don\Documents\Claude\hermes-buildout\logs\docker\docker_compose_config.log

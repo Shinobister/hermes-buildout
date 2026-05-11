@@ -1,9 +1,9 @@
 # STATUS — 02_runtime_cli
 
-Status: NOT_STARTED
+Status: COMPLETED
 
-Current microtask: None
+Current microtask: All 7 subcommands validated
 
-Last validation: None
+Last validation: 2026-05-10 — All commands PASS (status, health, memory-write, memory-read, route-dry-run, telegram-dry-run, cache-stats)
 
 Blockers: None
