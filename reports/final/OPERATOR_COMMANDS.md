@@ -111,6 +111,6 @@ source ~/.bashrc
 
 # Set API keys
 export DEEPSEEK_API_KEY="sk-..."
-export TELEGRAM_BOT_TOKEN="8589971073:AAFJWVT0hcNIcLln2hwf0lXVTkJ3DlZQDA4"
+export TELEGRAM_BOT_TOKEN="set_me"  # Get from BotFather
 export TELEGRAM_CHAT_ID="5700877506"
 ```

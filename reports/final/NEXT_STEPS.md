@@ -30,7 +30,7 @@
 6. **Start Ollama locally** or configure AGX bridge — enables local model routing
 7. **Set Telegram env vars** in `~/.bashrc` or `~/.secrets`:
    ```bash
-   export TELEGRAM_BOT_TOKEN="8589971073:AAFJWVT0hcNIcLln2hwf0lXVTkJ3DlZQDA4"
+   export TELEGRAM_BOT_TOKEN="set_me"  # Get from BotFather
    export TELEGRAM_CHAT_ID="5700877506"
    ```
 

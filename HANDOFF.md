@@ -77,7 +77,7 @@ git push
 - AGX Ollama: 10.0.4.69:11434
 
 ### Credentials (stored in ~/.secrets)
-- Telegram bot token: 8589971073:AAFJWVT0hcNIcLln2hwf0lXVTkJ3DlZQDA4
+- Telegram bot token: stored in ~/.secrets (TELEGRAM_BOT_TOKEN)
 - Chat ID: 5700877506
 - Agent: @BishClaudeBot / @donbishnoi
 
