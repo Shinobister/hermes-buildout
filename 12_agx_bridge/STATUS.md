@@ -1,9 +1,17 @@
 # STATUS — 12_agx_bridge
 
-Status: BLOCKED
+Status: COMPLETED
 
-Current microtask: 12.01 — Ollama probe completed
+Current microtask: 12.04 — AGX routing bridge configured
 
-Last validation: 2026-05-10 — Ollama at localhost:11439 refused connection; AGX at 10.0.4.69 has Qwen 3:6b but unreachable from this host
+Last validation: 2026-05-11 — Ollama probe PASS (19 models on 10.0.4.69:11434)
 
-Blockers: AGX host not on same network segment or Ollama not running on localhost
+Blockers: None
+
+## Summary
+
+- AGX machine (NVIDIA Orin, 61GB RAM, Ubuntu 22.04) reachable via SSH shino@10.0.4.69
+- Ollama 0.22.1 listening on *:11434 — direct HTTP access confirmed
+- 19 models available including qwen3-coder-next (51GB), llama3.3:70b, deepseek-coder-v2, qwen2.5-coder variants
+- Router provider `agx_ollama` created in configs/router/providers.json
+- Routing bridge documented at routing_bridge/AGX_CONFIG.md

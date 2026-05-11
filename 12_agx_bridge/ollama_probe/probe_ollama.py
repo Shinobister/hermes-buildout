@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 report = ROOT / "12_agx_bridge" / "validation" / "OLLAMA_PROBE_REPORT.md"
 report.parent.mkdir(parents=True, exist_ok=True)
-base = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+base = os.getenv("OLLAMA_BASE_URL", "http://10.0.4.69:11434").rstrip("/")
 url = base + "/api/tags"
 
 try:

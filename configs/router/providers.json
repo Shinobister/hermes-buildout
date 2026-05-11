@@ -1,0 +1,28 @@
+{
+  "providers": {
+    "ollama_local_small": {
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "model": "qwen2.5:3b",
+      "enabled_by_default": true
+    },
+    "agx_ollama": {
+      "type": "ollama",
+      "base_url": "http://10.0.4.69:11434",
+      "model": "qwen2.5-coder:14b",
+      "enabled_by_default": true,
+      "timeout": 60
+    },
+    "deepseek_coder": {
+      "type": "openai_compatible",
+      "base_url": "https://api.deepseek.com",
+      "model": "deepseek-chat",
+      "requires_env": "DEEPSEEK_API_KEY"
+    },
+    "claude_reasoning": {
+      "type": "anthropic",
+      "model": "claude-sonnet-or-opus",
+      "requires_env": "ANTHROPIC_API_KEY"
+    }
+  }
+}

@@ -38,11 +38,11 @@ Phase audit complete, all validations passing, git configured for no-popup pushe
 | 5 — Model Router | ✅ COMPLETED |
 | 6 — Telegram Control | ✅ COMPLETED |
 | 7 — GitHub Backup | ✅ COMPLETED |
-| 8 — Hermes Integration | ⛔ BLOCKED (external) |
+| 8 — Hermes Integration | 🔶 PARTIALLY COMPLETED (AGX only) |
 | 9 — Playwright MCP | ✅ COMPLETED |
 | 10 — Gmail MCP | ✅ COMPLETED (mock) |
 | 11 — Benchmarks | ✅ COMPLETED |
-| 12 — AGX Bridge | ⛔ BLOCKED (external) |
+| 12 — AGX Bridge | ✅ COMPLETED (19 models on 10.0.4.69) |
 | 13 — Security Recovery | ✅ COMPLETED |
 | 14 — Final Integration | ✅ COMPLETED |
 
@@ -52,6 +52,6 @@ Phase audit complete, all validations passing, git configured for no-popup pushe
 2. ~~Verify Docker daemon after restart~~ ✅
 3. ~~Git push without popup fixed~~ ✅
 4. ~~Credential scan — all clean~~ ✅
-5. Run Docker benchmarks (deferred — requires specific test harness)
-6. Install Hermes agent when available (unblocks Phase 8)
-7. Connect to AGX network (unblocks Phase 12)
+5. ~~Run Docker benchmarks~~ ✅ 6/6 PASS
+6. ~~Install Hermes agent on AGX~~ ✅ (NousResearch install script, 87 skills)
+7. ~~Connect to AGX Ollama~~ ✅ 19 models at 10.0.4.69:11434

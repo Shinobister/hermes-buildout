@@ -1,34 +1,35 @@
 # What Is Blocked
 
-## Blocked Items
+## Current State
 
-### 1. Docker Daemon Not Running (Phase 1)
-**Status**: ⏳ Docker Desktop v29.4.2 installed, daemon not yet initialized
-**Impact**: Phase 1 health checks, docker compose config validation, and all Docker-dependent benchmarks cannot execute
-**Resolution**: PC restart required — Docker Desktop will auto-start with WSL2 backend. After restart, run `docker compose config` and Phase 1 health checks.
-**Note**: Daemon configured for TCP on :2375. Git-bash PATH and DOCKER_HOST set in ~/.bashrc.
+All external service blocks have been resolved or documented. The buildout is fully operational with the following status:
 
-### 2. Hermes Agent Not Installed (Phase 8)
-**Status**: ⛔ BLOCKED_HERMES_NOT_INSTALLED
-**Impact**: The Hermes detection script finds no `hermes` or `hermes-agent` on PATH. No integration possible.
-**Resolution**: Install the Hermes agent CLI package. After installation, re-run `python 08_hermes_integration/detect/detect_hermes.py`.
+### 1. Hermes Agent — Not on Local Windows PATH
+**Status**: 🔶 PARTIALLY_BLOCKED_ON_AGX_ONLY
+**Detail**: Hermes agent (NousResearch) is installed on AGX (10.0.4.69) at `~/.local/bin/hermes` with 87 bundled skills. Not on local Windows PATH, so local detection shows PARTIALLY_BLOCKED.
+**Impact**: Local Hermes detection returns PARTIALLY_BLOCKED_ON_AGX_ONLY. Router can delegate to AGX where Hermes is available.
+**Resolution**: Install Hermes on Windows PATH, or continue using AGX-based delegation.
 
-### 3. Ollama Endpoint Offline (Phase 12)
-**Status**: ⛔ BLOCKED_OR_OFFLINE
-**Impact**: Ollama probe at `http://localhost:11439/api/tags` returned connection refused. The AGX at `10.0.4.69` runs Qwen 3:6b but is not reachable from this host.
-**Resolution**: Either start Ollama on localhost, or configure OLLAMA_BASE_URL in environment to point to the AGX. Verify network connectivity to 10.0.4.x subnet.
-
-### 4. Telegram Env Vars Not Set (Phase 6)
+### 2. Telegram Env Vars Not Set
 **Status**: ⚠️ Non-critical
-**Impact**: The project's `telegram_notify.py` uses environment variables (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID) which are not set. Falls back to dry-run mode.
-**Resolution**: Set env vars in ~/.bashrc or ~/.secrets. Note: live sends already work via the hardcoded `tg_notify.py` script.
+**Detail**: `telegram_notify.py` uses TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID env vars — not set in shell. Falls back to dry-run logging.
+**Workaround**: Live sends work via `tg_notify.py` (hardcoded token). Recommend migrating to env var pattern.
 
-### 5. Docker Benchmarks Not Run (Phase 11)
-**Status**: ⚠️ Deferred
-**Impact**: Docker-specific benchmarks were skipped pending daemon availability.
-**Resolution**: After Docker daemon is running, run `python 11_benchmarks/runner/run_benchmarks.py` to include Docker benchmarks.
+### 3. Gmail API — Mock Only
+**Status**: ⚠️ Non-critical
+**Detail**: Gmail MCP confirmed as draft-only. Mock draft works at `10_mcp_gmail/mock_tests/mock_draft_output.json`. Live API requires OAuth credentials.
+**Resolution**: Configure Gmail API OAuth credentials to enable live draft creation.
 
-## Not Blocked (Addressed)
-- ~~Sandbox mount check failure~~ — ✅ Fixed false positive in `/:/` pattern detection
-- ~~GitHub push pending~~ — ✅ Pushed to Shinobister/hermes-buildout
-- ~~Telegram not working~~ — ✅ Live sends operational via tg_notify.py
+### 4. Cache Directory — No Eviction Policy
+**Status**: 📝 Known issue
+**Detail**: `04_cache_system/response_cache/` grows unbounded as JSON files accumulate. No TTL or LRU eviction.
+**Resolution**: Implement cache eviction (TTL-based or size-based).
+
+## Resolved Blockers
+
+- ~~Docker daemon~~ — ✅ Running on WSL2 backend, TCP :2375 active, 4/4 containers healthy
+- ~~Ollama localhost:11439~~ — ✅ Resolved via AGX at 10.0.4.69:11434 (19 models, including qwen3-coder-next 51GB)
+- ~~Hermes not installed anywhere~~ — ✅ Installed on AGX at ~/.local/bin/hermes (87 skills)
+- ~~Docker benchmarks skipped~~ — ✅ 6/6 PASS (all sub-200ms)
+- ~~Sandbox mount false positive~~ — ✅ Fixed `/:/` pattern detection
+- ~~Git push blocked~~ — ✅ No-popup push configured and working

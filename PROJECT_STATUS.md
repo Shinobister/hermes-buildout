@@ -14,8 +14,8 @@ Phase 14 — Final Integration (all reports generated, Docker verified).
 
 ## Blockers
 
-- Hermes agent not on PATH (detect: BLOCKED_HERMES_NOT_INSTALLED) — user to install when needed
-- Ollama at localhost:11439 not running (AGX at 10.0.4.69 has Qwen 3:6b but unreachable from this host) — requires network access to AGX
+- Hermes agent not on local Windows PATH, but installed on AGX (10.0.4.69) at ~/.local/bin/hermes — PARTIALLY_BLOCKED_ON_AGX_ONLY
+- ~~Ollama at localhost:11439 not running~~ ✅ resolved via AGX at 10.0.4.69:11434 (19 models)
 
 ## Completed Microtasks
 

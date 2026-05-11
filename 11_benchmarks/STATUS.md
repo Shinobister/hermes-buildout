@@ -4,6 +4,6 @@ Status: COMPLETED
 
 Current microtask: All microtasks validated (structure, cli_health, router benchmarks)
 
-Last validation: 2026-05-10 — All 4 benchmarks PASS (structure, references, cli_health, router)
+Last validation: 2026-05-11 — All 6 benchmarks PASS (structure, references, cli_health, router, + docker_benchmarks 6/6)
 
-Blockers: None (Docker benchmarks deferred — pending Docker daemon restart)
+Blockers: None

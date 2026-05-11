@@ -91,7 +91,16 @@ Status: COMPLETED
 
 ## Phase 8 — Hermes Integration
 
-Status: BLOCKED (Hermes agent not installed on PATH)
+Status: PARTIALLY_COMPLETED
+
+### Completed
+- Hermes agent installed on AGX (10.0.4.69) at ~/.local/bin/hermes via NousResearch official install script
+- 87 bundled skills synced
+- Detection script updated to check AGX via SSH: returns PARTIALLY_BLOCKED_ON_AGX_ONLY
+- Router can delegate to AGX where Hermes is available
+
+### Remaining
+- Local Windows PATH install still needed for fully unblocked status
 
 ## Phase 9 — Playwright MCP
 
@@ -121,7 +130,13 @@ Status: COMPLETED
 
 ## Phase 12 — AGX Bridge
 
-Status: BLOCKED (Ollama at 10.0.4.69:11434 not reachable from current network)
+Status: COMPLETED
+
+### Completed
+- Ollama 0.22.1 on AGX (NVIDIA Orin, 61GB RAM, Ubuntu 22.04 aarch64)
+- Direct HTTP to 10.0.4.69:11434 confirmed working
+- 19 models available (qwen3-coder-next 51GB, llama3.3:70b, deepseek-coder-v2, etc.)
+- Provider `agx_ollama` configured in configs/router/providers.json
 
 ## Phase 13 — Security Recovery
 

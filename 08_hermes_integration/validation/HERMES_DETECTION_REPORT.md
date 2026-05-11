@@ -1,6 +1,6 @@
 # Hermes Detection Report
 
-Date: 2026-05-10T15:48:11.149675
-Status: BLOCKED_HERMES_NOT_INSTALLED
+Date: 2026-05-11T09:11:12.335157
+Status: PARTIALLY_BLOCKED_ON_AGX_ONLY
 
-No Hermes executable found on PATH.
+AGX hermes: /home/shino/.local/bin/hermes
