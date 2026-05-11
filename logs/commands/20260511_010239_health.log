@@ -1,0 +1,6 @@
+{
+  "root_exists": true,
+  "memory_db_parent_exists": true,
+  "cache_dir_parent_exists": true,
+  "logs_exists": true
+}

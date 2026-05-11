@@ -25,17 +25,17 @@ Status: COMPLETED
 
 ## Phase 1 — Docker Foundation
 
-Status: INSTALLED_PENDING_RESTART
+Status: COMPLETED
 
 ### Completed
 - 1.01-1.03: Docker Compose with 4 services (sandbox-shell, validation-runner, redis-cache, postgres-pgvector)
-- Custom bridge network `hermes_lab_net` on 172.28.0.0/16 with DNS 8.8.8.8/1.1.1.1
+- Custom bridge network `compose_hermes_lab_net` on 172.28.0.0/16 with DNS 8.8.8.8/1.1.1.1
 - C drive mounted read-only for full repo access
 - Ports: Redis 6379, Postgres 5432, Docker TCP 2375
-- Daemon configured for TCP access (git-bash compatible)
-- Docker Desktop v29.4.2 installed with WSL2 backend
-- `/c/Program Files/Docker/Docker/resources/bin` on PATH
-- DOCKER_HOST=tcp://localhost:2375 in ~/.bashrc
+- Daemon confirmed working via TCP with WSL2 backend
+- Docker Desktop v29.4.2 with all 4 containers healthy
+- Cross-container connectivity verified (Redis PONG, Postgres queries, DNS resolution)
+- Git credential store configured to avoid Windows popup
 - DOCKER_SETUP.md created with comprehensive setup guide
 
 ## Phase 2 — Runtime CLI

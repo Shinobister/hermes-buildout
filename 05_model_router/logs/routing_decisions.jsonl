@@ -1,0 +1,11 @@
+{"task": "simple status check", "model": "ollama_local_small", "reason": "simple/low-cost task", "ts": "2026-05-10T15:47:21.282116"}
+{"task": "debug docker script", "model": "deepseek_coder", "reason": "coding/debug task", "ts": "2026-05-10T15:47:21.398671"}
+{"task": "complex architecture design", "model": "claude_reasoning", "reason": "complex reasoning/design task", "ts": "2026-05-10T15:47:21.514186"}
+{"task": "some random query", "model": "fallback_default", "reason": "no rule matched", "ts": "2026-05-10T15:47:21.628211"}
+{"task": "debug docker script", "model": "deepseek_coder", "reason": "coding/debug task", "ts": "2026-05-10T15:48:28.891284"}
+{"task": "architecture design", "model": "claude_reasoning", "reason": "complex reasoning/design task", "ts": "2026-05-10T15:48:51.297963"}
+{"task": "architecture design", "model": "claude_reasoning", "reason": "complex reasoning/design task", "ts": "2026-05-10T16:12:53.508796"}
+{"task": "architecture design", "model": "claude_reasoning", "reason": "complex reasoning/design task", "ts": "2026-05-11T00:50:29.399715"}
+{"task": "debug docker script", "model": "deepseek_coder", "reason": "coding/debug task", "ts": "2026-05-11T00:50:36.328281"}
+{"task": "architecture design", "model": "claude_reasoning", "reason": "complex reasoning/design task", "ts": "2026-05-11T00:52:46.710930"}
+{"task": "architecture design", "model": "claude_reasoning", "reason": "complex reasoning/design task", "ts": "2026-05-11T01:02:40.036441"}

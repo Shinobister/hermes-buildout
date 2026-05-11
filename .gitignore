@@ -10,3 +10,8 @@ logs/**/*.secret
 *.sqlite-wal
 *.sqlite-shm
 backups/*.zip
+
+# Generated/binary data files
+*.sqlite
+**/response_cache/*.json
+start.sh

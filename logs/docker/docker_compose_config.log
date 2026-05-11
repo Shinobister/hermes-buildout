@@ -1,0 +1,116 @@
+name: compose
+services:
+  postgres-pgvector:
+    environment:
+      POSTGRES_DB: hermes_memory
+      POSTGRES_PASSWORD: hermes_dev_only_change_me
+      POSTGRES_USER: hermes
+    image: pgvector/pgvector:pg16
+    networks:
+      hermes_lab_net: null
+    ports:
+      - mode: ingress
+        target: 5432
+        published: "5432"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: pgvector_data
+        target: /var/lib/postgresql/data
+        volume: {}
+  redis-cache:
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+    image: redis:7-alpine
+    networks:
+      hermes_lab_net: null
+    ports:
+      - mode: ingress
+        target: 6379
+        published: "6379"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: redis_data
+        target: /data
+        volume: {}
+  sandbox-shell:
+    cap_add:
+      - NET_ADMIN
+    command:
+      - bash
+      - -lc
+      - sleep infinity
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    environment:
+      HERMES_PROJECT_ROOT: /c/Users/Don/Documents/Claude/hermes-buildout
+    image: ubuntu:22.04
+    networks:
+      hermes_lab_net: null
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: C:\Users\Don\Documents\Claude\hermes-buildout\sandbox_workspace
+        target: /workspace
+        bind: {}
+      - type: bind
+        source: C:\Users\Don\Documents\Claude\hermes-buildout\logs
+        target: /logs
+        bind: {}
+      - type: bind
+        source: /c
+        target: /c
+        read_only: true
+        bind: {}
+    working_dir: /workspace
+  validation-runner:
+    command:
+      - bash
+      - -lc
+      - sleep infinity
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    environment:
+      HERMES_PROJECT_ROOT: /c/Users/Don/Documents/Claude/hermes-buildout
+      PYTHONUNBUFFERED: "1"
+    image: python:3.11-slim
+    networks:
+      hermes_lab_net: null
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: C:\Users\Don\Documents\Claude\hermes-buildout
+        target: /repo
+        bind: {}
+      - type: bind
+        source: /c
+        target: /c
+        read_only: true
+        bind: {}
+      - type: bind
+        source: C:\Users\Don\Documents\Claude\hermes-buildout\logs
+        target: /logs
+        bind: {}
+    working_dir: /repo
+networks:
+  hermes_lab_net:
+    name: compose_hermes_lab_net
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.28.0.0/16
+volumes:
+  pgvector_data:
+    name: compose_pgvector_data
+  redis_data:
+    name: compose_redis_data
+
+STDERR:

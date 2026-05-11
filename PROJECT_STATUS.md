@@ -14,9 +14,8 @@ Phase 14 — Final Integration (all reports generated, Docker verified).
 
 ## Blockers
 
-- Docker Desktop TCP exposure — DOCKER_HOST uses npipe instead of TCP :2375 (user can enable TCP in Docker Desktop settings)
-- Hermes agent not on PATH (detect: BLOCKED_HERMES_NOT_INSTALLED)
-- Ollama at localhost:11439 not running (AGX at 10.0.4.69 has Qwen 3:6b)
+- Hermes agent not on PATH (detect: BLOCKED_HERMES_NOT_INSTALLED) — user to install when needed
+- Ollama at localhost:11439 not running (AGX at 10.0.4.69 has Qwen 3:6b but unreachable from this host) — requires network access to AGX
 
 ## Completed Microtasks
 
